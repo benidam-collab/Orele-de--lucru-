@@ -2,13 +2,11 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pontaj Lunar — Evidența Orelor Lucrate</title>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,27 +33,23 @@
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
-
+    button, a {
+      touch-action: manipulation;
+    }
     .months-scroll::-webkit-scrollbar {
       height: 4px;
-    }
-    .months-scroll::-webkit-scrollbar-track {
-      background: transparent;
     }
     .months-scroll::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
     }
-
     .modal-backdrop {
       background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(5px);
     }
-
     .bar-fill {
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     input, select, textarea {
       font-size: 16px !important;
     }
@@ -71,7 +65,6 @@
   <!-- Top Header -->
   <header class="bg-navy text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-2">
-      <!-- Brand -->
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent flex items-center justify-center shadow-inner shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -85,38 +78,22 @@
         </div>
       </div>
 
-      <!-- Year Switcher & Action -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-xl p-0.5 sm:p-1">
-          <button
-            id="prevYearBtn"
-            type="button"
-            aria-label="Anul anterior"
-            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-slate-200 hover:bg-slate-700 hover:text-white transition active:scale-90"
-          >
+          <button id="prevYearBtn" type="button" aria-label="Anul anterior" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-slate-200 hover:bg-slate-700 hover:text-white transition active:scale-90">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
             </svg>
           </button>
           <span id="currentYearLabel" class="px-2 sm:px-3 text-sm sm:text-base font-bold tabular-nums min-w-[45px] sm:min-w-[55px] text-center">2026</span>
-          <button
-            id="nextYearBtn"
-            type="button"
-            aria-label="Anul următor"
-            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-slate-200 hover:bg-slate-700 hover:text-white transition active:scale-90"
-          >
+          <button id="nextYearBtn" type="button" aria-label="Anul următor" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-slate-200 hover:bg-slate-700 hover:text-white transition active:scale-90">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
             </svg>
           </button>
         </div>
 
-        <button
-          id="toggleOverviewBtn"
-          type="button"
-          class="inline-flex items-center justify-center p-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition active:scale-95"
-          title="Sumar anual"
-        >
+        <button id="toggleOverviewBtn" type="button" class="inline-flex items-center justify-center p-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition active:scale-95" title="Sumar anual">
           <svg class="w-4 h-4 text-blue-300 sm:mr-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 16V10M12 16V4M17 16v-6"></path>
           </svg>
@@ -129,69 +106,737 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
-    <!-- Hourly Rate & Currency Bar (MDL / EUR) -->
+    <!-- Hourly Rate & Currency Bar -->
     <section aria-label="Tarif orar și valută" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
       <div class="flex items-center gap-3">
-        <div id="currencyBadge" class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0">
-          MDL
-        </div>
+        <div id="currencyBadge" class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0">MDL</div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <label for="hourlyRateInput" id="rateLabel" class="text-xs sm:text-sm font-bold text-navy">Tarif pe oră (MDL)</label>
             <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-              <button type="button" data-currency="MDL" class="currency-btn px-2.5 py-0.5 rounded-md text-xs font-bold transition bg-white text-navy shadow-sm">MDL</button>
-              <button type="button" data-currency="EUR" class="currency-btn px-2.5 py-0.5 rounded-md text-xs font-bold transition text-slate-600 hover:text-navy">EUR</button>
+              <button id="btnCurrencyMdl" type="button" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition bg-white text-navy shadow-sm">MDL</button>
+              <button id="btnCurrencyEur" type="button" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition text-slate-600 hover:text-navy">EUR</button>
             </div>
           </div>
-          <p id="rateSecondaryInfo" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Echivalent: 0.00 EUR/h</p>
+          <p id="rateSecondaryInfo" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Echivalent: 0.00 EUR/h • Curs: 1 EUR = 20.081 MDL</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <div class="relative flex-1 min-w-[130px] sm:w-40">
-          <input
-            type="number"
-            id="hourlyRateInput"
-            min="0"
-            step="0.5"
-            value="0"
-            inputmode="decimal"
-            placeholder="Ex: 75"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-3 pr-14 py-2 text-sm font-bold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition"
-          />
+          <input type="number" id="hourlyRateInput" min="0" step="0.5" value="0" inputmode="decimal" placeholder="Ex: 75" class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-3 pr-14 py-2 text-sm font-bold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
           <span id="rateUnitSuffix" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 pointer-events-none">MDL/h</span>
         </div>
 
         <div class="relative flex-1 min-w-[135px] sm:w-44">
-          <input
-            type="number"
-            id="eurToMdlInput"
-            min="0.01"
-            step="0.01"
-            value="20.081"
-            inputmode="decimal"
-            aria-label="Curs EUR în MDL"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-3 pr-16 py-2 text-sm font-semibold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition"
-          />
+          <input type="number" id="eurToMdlInput" min="0.01" step="0.01" value="20.081" inputmode="decimal" aria-label="Curs EUR în MDL" class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-3 pr-16 py-2 text-sm font-semibold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
           <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 pointer-events-none">MDL/EUR</span>
         </div>
 
-        <button
-          id="saveRateBtn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-navy hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95 shrink-0"
-        >
-          Salvează
-        </button>
+        <button id="saveRateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95 shrink-0">Salvează</button>
       </div>
     </section>
 
     <!-- 12 Months Selector -->
     <section aria-label="Selectare lună" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-1.5 sm:p-2.5">
-      <div id="monthsTabs" class="months-scroll flex items-center gap-1.5 overflow-x-auto pb-1.5 -mb-1 px-1">
-        <!-- Populated by JS -->
+      <div id="monthsTabs" class="months-scroll flex items-center gap-1.5 overflow-x-auto pb-1.5 -mb-1 px-1"></div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section aria-label="Statistici" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-royal to-accent text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span id="statMonthNameLabel" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-100">Total Decembrie</span>
+        </div>
+        <div class="mt-2 sm:mt-3">
+          <div id="statMonthTotalHM" class="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight">0h 00m</div>
+          <div id="statMonthTotalDec" class="text-xs font-medium text-blue-100 mt-0.5 tabular-nums">0.00 ore</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Zile lucrate</span>
+        <div class="mt-2 sm:mt-3">
+          <div id="statWorkedDays" class="text-2xl sm:text-3xl font-extrabold text-navy tabular-nums">0</div>
+          <div class="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5">în luna curentă</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm flex flex-col justify-between">
+        <span id="statEarnLabel" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700">Câștig Decembrie</span>
+        <div class="mt-2 sm:mt-3">
+          <div id="statMonthEarn" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums">0.00 MDL</div>
+          <div id="statMonthEarnAlt" class="text-[11px] font-semibold text-slate-500 mt-0.5 tabular-nums">0.00 EUR</div>
+        </div>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <span id="statYearLabel" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total an 2026</span>
+        <div class="mt-2 sm:mt-3">
+          <div id="statYearTotalHM" class="text-2xl sm:text-3xl font-extrabold text-navy tabular-nums">0h 00m</div>
+          <div id="statYearEarn" class="text-[10px] sm:text-xs font-semibold text-indigo-700 mt-0.5 tabular-nums">0.00 MDL / an</div>
+        </div>
       </div>
     </section>
 
-    <!-- Summary Dashboard Cards -->
-    <section aria-label="Statistici" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+    <!-- Yearly Overview -->
+    <section id="yearlyOverviewSection" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+        <div>
+          <h2 id="overviewHeading" class="text-base sm:text-lg font-bold text-navy">Situația anuală 2026</h2>
+          <p class="text-[11px] sm:text-xs text-slate-500">Apasă pe o lună pentru a o selecta</p>
+        </div>
+        <button id="exportYearCsvBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition active:scale-95">
+          Export CSV tot anul
+        </button>
+      </div>
+      <div id="yearlyOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- Form + Table -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+      <section id="formSection" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 id="formTitle" class="text-base sm:text-lg font-bold text-navy">Adaugă ziua de lucru</h2>
+          <button id="cancelEditBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 underline underline-offset-2">Anulează</button>
+        </div>
+
+        <form id="entryForm" class="space-y-3.5">
+          <input type="hidden" id="editingEntryId" value="" />
+          <div>
+            <label for="entryDate" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Data</label>
+            <input type="date" id="entryDate" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-navy focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="entryStart" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Ora început</label>
+              <input type="time" id="entryStart" value="08:00" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+            </div>
+            <div>
+              <label for="entryEnd" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Ora sfârșit</label>
+              <input type="time" id="entryEnd" value="17:00" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="entryBreak" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Pauză (minute)</label>
+            <input type="number" id="entryBreak" min="0" max="720" step="5" value="30" required inputmode="numeric" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-navy tabular-nums focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+          </div>
+
+          <div>
+            <label for="entryNote" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Notiță (opțional)</label>
+            <input type="text" id="entryNote" maxlength="120" placeholder="Ex: schimb de zi, ore suplimentare" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:bg-white focus:border-accent focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+          </div>
+
+          <div id="livePreviewBox" class="rounded-xl bg-blue-50 border border-blue-200 p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-royal">Ore net calculate</div>
+              <div id="livePreviewSub" class="text-[11px] text-slate-600 mt-0.5">Tură de zi</div>
+            </div>
+            <div class="text-right">
+              <div id="livePreviewHM" class="text-lg font-extrabold text-royal tabular-nums">8h 30m</div>
+              <div id="livePreviewEarn" class="text-xs font-bold text-emerald-700 tabular-nums">0.00 MDL</div>
+            </div>
+          </div>
+
+          <p id="formError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+          <button id="submitEntryBtn" type="submit" class="w-full py-3 rounded-xl bg-accent hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition active:scale-[0.98]">
+            <span id="submitBtnText">Adaugă ziua</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="tableHeading" class="text-base sm:text-lg font-bold text-navy">Zile înregistrate — Decembrie 2026</h2>
+            <p id="tableSubCount" class="text-xs text-slate-500 mt-0.5">0 înregistrări</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="exportMonthCsvBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition active:scale-95">Export CSV</button>
+            <button id="clearMonthBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition active:scale-95">Golește luna</button>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Data</th>
+                <th class="py-3 px-3">Interval</th>
+                <th class="py-3 px-3">Pauză</th>
+                <th class="py-3 px-3">Ore lucrate</th>
+                <th id="thMoney" class="py-3 px-3">Bani (MDL)</th>
+                <th class="py-3 px-3">Notiță</th>
+                <th class="py-3 px-4 text-right">Acțiuni</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div id="entriesMobileCards" class="block md:hidden divide-y divide-slate-100 px-3"></div>
+
+        <div id="emptyState" class="hidden py-10 px-4 text-center">
+          <p class="text-sm font-semibold text-slate-700">Nu ai înregistrat ore în această lună</p>
+          <p class="text-xs text-slate-500 mt-1">Folosește formularul pentru a adăuga prima zi.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <a href="#formSection" id="mobileFab" class="md:hidden fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center shadow-lg active:scale-95 transition" title="Adaugă zi">+</a>
+
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 mb-4 sm:mb-0">
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-navy">Confirmare</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 mt-2">Ești sigur că vrei să continui?</p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition active:scale-95">Anulează</button>
+        <button id="confirmOkBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition active:scale-95">Șterge</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 text-center whitespace-nowrap">Salvat</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'pontaj_lunar_entries_v1';
+      const RATE_MDL_KEY = 'pontaj_lunar_hourly_rate_mdl_v1';
+      const EUR_RATE_KEY = 'pontaj_lunar_eur_to_mdl_v1';
+      const CURRENCY_KEY = 'pontaj_lunar_currency_v1';
+      const DEFAULT_EUR_TO_MDL = 20.081;
+
+      const MONTHS = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+      const MONTHS_SHORT = ['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Noi','Dec'];
+      const WEEKDAYS = ['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      const now = new Date();
+      let selectedYear = 2026;
+      let selectedMonth = now.getFullYear() === 2026 ? now.getMonth() : 0;
+      let entries = loadEntries();
+      let eurToMdl = loadEurRate();
+      let currency = safeGet(CURRENCY_KEY) === 'EUR' ? 'EUR' : 'MDL';
+      let hourlyRateMdl = loadHourlyRateMdl();
+      let confirmCallback = null;
+
+      function loadEntries() {
+        try {
+          const parsed = JSON.parse(safeGet(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) { return []; }
+      }
+      function loadEurRate() {
+        const val = parseFloat(safeGet(EUR_RATE_KEY));
+        return Number.isFinite(val) && val > 0 ? val : DEFAULT_EUR_TO_MDL;
+      }
+      function loadHourlyRateMdl() {
+        const val = parseFloat(safeGet(RATE_MDL_KEY));
+        return Number.isFinite(val) && val >= 0 ? val : 0;
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const currencyBadge = $('currencyBadge');
+      const rateLabel = $('rateLabel');
+      const rateSecondaryInfo = $('rateSecondaryInfo');
+      const rateUnitSuffix = $('rateUnitSuffix');
+      const hourlyRateInput = $('hourlyRateInput');
+      const eurToMdlInput = $('eurToMdlInput');
+      const saveRateBtn = $('saveRateBtn');
+      const btnCurrencyMdl = $('btnCurrencyMdl');
+      const btnCurrencyEur = $('btnCurrencyEur');
+      const thMoney = $('thMoney');
+
+      const currentYearLabel = $('currentYearLabel');
+      const prevYearBtn = $('prevYearBtn');
+      const nextYearBtn = $('nextYearBtn');
+      const monthsTabs = $('monthsTabs');
+
+      const toggleOverviewBtn = $('toggleOverviewBtn');
+      const yearlyOverviewSection = $('yearlyOverviewSection');
+      const overviewHeading = $('overviewHeading');
+      const yearlyOverviewGrid = $('yearlyOverviewGrid');
+
+      const statMonthNameLabel = $('statMonthNameLabel');
+      const statMonthTotalHM = $('statMonthTotalHM');
+      const statMonthTotalDec = $('statMonthTotalDec');
+      const statWorkedDays = $('statWorkedDays');
+      const statEarnLabel = $('statEarnLabel');
+      const statMonthEarn = $('statMonthEarn');
+      const statMonthEarnAlt = $('statMonthEarnAlt');
+      const statYearLabel = $('statYearLabel');
+      const statYearTotalHM = $('statYearTotalHM');
+      const statYearEarn = $('statYearEarn');
+
+      const entryForm = $('entryForm');
+      const formTitle = $('formTitle');
+      const cancelEditBtn = $('cancelEditBtn');
+      const editingEntryId = $('editingEntryId');
+      const entryDate = $('entryDate');
+      const entryStart = $('entryStart');
+      const entryEnd = $('entryEnd');
+      const entryBreak = $('entryBreak');
+      const entryNote = $('entryNote');
+      const submitBtnText = $('submitBtnText');
+      const formError = $('formError');
+
+      const livePreviewHM = $('livePreviewHM');
+      const livePreviewEarn = $('livePreviewEarn');
+      const livePreviewSub = $('livePreviewSub');
+      const livePreviewBox = $('livePreviewBox');
+
+      const tableHeading = $('tableHeading');
+      const tableSubCount = $('tableSubCount');
+      const entriesTableBody = $('entriesTableBody');
+      const entriesMobileCards = $('entriesMobileCards');
+      const emptyState = $('emptyState');
+
+      const exportMonthCsvBtn = $('exportMonthCsvBtn');
+      const exportYearCsvBtn = $('exportYearCsvBtn');
+      const clearMonthBtn = $('clearMonthBtn');
+
+      const confirmModal = $('confirmModal');
+      const confirmModalTitle = $('confirmModalTitle');
+      const confirmModalMessage = $('confirmModalMessage');
+      const confirmCancelBtn = $('confirmCancelBtn');
+      const confirmOkBtn = $('confirmOkBtn');
+      const toast = $('toast');
+
+      function parseTimeToMinutes(timeStr) {
+        if (!timeStr || !timeStr.includes(':')) return null;
+        const [h, m] = timeStr.split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function calculateNetMinutes(startStr, endStr, breakMinutes) {
+        const start = parseTimeToMinutes(startStr);
+        const end = parseTimeToMinutes(endStr);
+        const brk = Math.max(0, Number(breakMinutes) || 0);
+        if (start === null || end === null) return { minutes: 0, overnight: false, valid: false };
+        let diff = end - start;
+        let overnight = false;
+        if (diff <= 0) { diff += 1440; overnight = true; }
+        const net = diff - brk;
+        return { minutes: net, overnight, valid: net >= 0 };
+      }
+
+      function formatMinutesHM(totalMinutes) {
+        const safe = Math.max(0, Math.round(totalMinutes));
+        return `${Math.floor(safe / 60)}h ${String(safe % 60).padStart(2, '0')}m`;
+      }
+      function formatMinutesDecimal(totalMinutes) {
+        return (Math.max(0, totalMinutes) / 60).toFixed(2);
+      }
+      function calculateMdl(totalMinutes) {
+        return (Math.max(0, totalMinutes) / 60) * hourlyRateMdl;
+      }
+      function calculateEur(totalMinutes) {
+        return eurToMdl > 0 ? calculateMdl(totalMinutes) / eurToMdl : 0;
+      }
+      function formatCurrency(mdlAmount) {
+        return currency === 'EUR'
+          ? `${(eurToMdl > 0 ? mdlAmount / eurToMdl : 0).toFixed(2)} EUR`
+          : `${mdlAmount.toFixed(2)} MDL`;
+      }
+      function formatSecondaryCurrency(mdlAmount) {
+        return currency === 'EUR'
+          ? `${mdlAmount.toFixed(2)} MDL`
+          : `${(eurToMdl > 0 ? mdlAmount / eurToMdl : 0).toFixed(2)} EUR`;
+      }
+      function formatDateRo(isoDate) {
+        if (!isoDate) return '';
+        const [y, m, d] = isoDate.split('-');
+        return `${d}.${m}.${y}`;
+      }
+      function getWeekdayRo(isoDate) {
+        if (!isoDate) return '';
+        return WEEKDAYS[new Date(`${isoDate}T12:00:00`).getDay()];
+      }
+      function getDefaultDateForSelection() {
+        const today = new Date();
+        if (today.getFullYear() === selectedYear && today.getMonth() === selectedMonth) {
+          return today.toISOString().slice(0, 10);
+        }
+        return `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}-01`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2300);
+      }
+
+      function openConfirm(title, msg, cb) {
+        confirmModalTitle.textContent = title;
+        confirmModalMessage.textContent = msg;
+        confirmCallback = cb;
+        confirmModal.classList.remove('hidden');
+      }
+      function closeConfirm() {
+        confirmModal.classList.add('hidden');
+        confirmCallback = null;
+      }
+      confirmCancelBtn.onclick = closeConfirm;
+      confirmOkBtn.onclick = () => { if (confirmCallback) confirmCallback(); closeConfirm(); };
+      confirmModal.onclick = (e) => { if (e.target === confirmModal) closeConfirm(); };
+
+      function getMonthEntries(year, monthIndex) {
+        const prefix = `${year}-${String(monthIndex + 1).padStart(2, '0')}-`;
+        return entries.filter(e => e.date && e.date.startsWith(prefix))
+          .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+      }
+      function getYearEntries(year) {
+        return entries.filter(e => e.date && e.date.startsWith(`${year}-`))
+          .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+      }
+      function sumMinutes(list) {
+        return list.reduce((acc, item) => {
+          const calc = calculateNetMinutes(item.start, item.end, item.breakMin);
+          return acc + (calc.valid ? calc.minutes : 0);
+        }, 0);
+      }
+
+      function syncRateUI() {
+        currencyBadge.textContent = currency;
+        rateLabel.textContent = `Tarif pe oră (${currency})`;
+        rateUnitSuffix.textContent = `${currency}/h`;
+        thMoney.textContent = `Bani (${currency})`;
+
+        const activeCls = 'px-2.5 py-0.5 rounded-md text-xs font-bold transition bg-white text-navy shadow-sm';
+        const idleCls = 'px-2.5 py-0.5 rounded-md text-xs font-bold transition text-slate-600 hover:text-navy';
+        btnCurrencyMdl.className = currency === 'MDL' ? activeCls : idleCls;
+        btnCurrencyEur.className = currency === 'EUR' ? activeCls : idleCls;
+
+        const displayRate = currency === 'EUR'
+          ? (eurToMdl > 0 ? hourlyRateMdl / eurToMdl : 0)
+          : hourlyRateMdl;
+
+        hourlyRateInput.value = displayRate ? String(Number(displayRate.toFixed(2))) : '0';
+        eurToMdlInput.value = String(Number(eurToMdl.toFixed(3)));
+        updateSecondaryRateText();
+      }
+
+      function updateSecondaryRateText() {
+        const altRate = currency === 'EUR'
+          ? `${hourlyRateMdl.toFixed(2)} MDL/h`
+          : `${(eurToMdl > 0 ? hourlyRateMdl / eurToMdl : 0).toFixed(2)} EUR/h`;
+        rateSecondaryInfo.textContent = `Echivalent: ${altRate} • Curs: 1 EUR = ${eurToMdl.toFixed(3)} MDL`;
+      }
+
+      function setCurrency(nextCurrency) {
+        currency = nextCurrency;
+        safeSet(CURRENCY_KEY, currency);
+        syncRateUI();
+        updateLivePreview();
+        renderSummaryCards();
+        renderYearlyOverview();
+        renderEntries();
+      }
+
+      btnCurrencyMdl.onclick = () => setCurrency('MDL');
+      btnCurrencyEur.onclick = () => setCurrency('EUR');
+
+      function readRateInputs(persist) {
+        const parsedEur = parseFloat(eurToMdlInput.value);
+        if (Number.isFinite(parsedEur) && parsedEur > 0) eurToMdl = parsedEur;
+        const parsedRate = parseFloat(hourlyRateInput.value);
+        const cleanRate = Number.isFinite(parsedRate) && parsedRate >= 0 ? parsedRate : 0;
+        hourlyRateMdl = currency === 'EUR' ? cleanRate * eurToMdl : cleanRate;
+
+        if (persist) {
+          safeSet(RATE_MDL_KEY, String(hourlyRateMdl));
+          safeSet(EUR_RATE_KEY, String(eurToMdl));
+          safeSet(CURRENCY_KEY, currency);
+          showToast(`Salvat: ${currency} & curs ${eurToMdl.toFixed(3)}`);
+        }
+        updateSecondaryRateText();
+        updateLivePreview();
+        renderSummaryCards();
+        renderYearlyOverview();
+        renderEntries();
+      }
+
+      hourlyRateInput.oninput = () => readRateInputs(false);
+      eurToMdlInput.oninput = () => readRateInputs(false);
+      saveRateBtn.onclick = () => { readRateInputs(true); syncRateUI(); };
+
+      function updateLivePreview() {
+        const calc = calculateNetMinutes(entryStart.value, entryEnd.value, entryBreak.value);
+        if (!calc.valid) {
+          livePreviewBox.className = 'rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-center justify-between gap-2';
+          livePreviewHM.textContent = '0h 00m';
+          livePreviewEarn.textContent = 'Pauză prea mare';
+          livePreviewSub.textContent = 'Verifică orele';
+          return;
+        }
+        livePreviewBox.className = 'rounded-xl bg-blue-50 border border-blue-200 p-3 flex items-center justify-between gap-2';
+        livePreviewHM.textContent = formatMinutesHM(calc.minutes);
+        livePreviewEarn.textContent = formatCurrency(calculateMdl(calc.minutes));
+        livePreviewSub.textContent = calc.overnight ? 'Tură de noapte (+24h)' : 'Tură de zi';
+      }
+
+      entryStart.oninput = updateLivePreview;
+      entryEnd.oninput = updateLivePreview;
+      entryBreak.oninput = updateLivePreview;
+
+      function renderMonthsTabs() {
+        monthsTabs.innerHTML = '';
+        MONTHS.forEach((name, idx) => {
+          const mMins = sumMinutes(getMonthEntries(selectedYear, idx));
+          const isActive = idx === selectedMonth;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'shrink-0 px-3.5 py-2 rounded-xl bg-accent text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition whitespace-nowrap active:scale-95'
+            : 'shrink-0 px-3.5 py-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-navy font-medium text-xs sm:text-sm flex items-center gap-1.5 transition whitespace-nowrap active:scale-95';
+          const badge = mMins > 0 ? `<span class="px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20' : 'bg-slate-200/80 text-slate-700'} text-[10px] font-bold tabular-nums">${formatMinutesDecimal(mMins)}h</span>` : '';
+          btn.innerHTML = `<span>${name}</span>${badge}`;
+          btn.onclick = () => {
+            selectedMonth = idx;
+            if (!editingEntryId.value) entryDate.value = getDefaultDateForSelection();
+            renderAll();
+          };
+          monthsTabs.appendChild(btn);
+        });
+      }
+
+      function renderSummaryCards() {
+        const monthList = getMonthEntries(selectedYear, selectedMonth);
+        const yearList = getYearEntries(selectedYear);
+        const monthMins = sumMinutes(monthList);
+        const yearMins = sumMinutes(yearList);
+        const monthMdl = calculateMdl(monthMins);
+        const yearMdl = calculateMdl(yearMins);
+
+        statMonthNameLabel.textContent = `Total ${MONTHS[selectedMonth]}`;
+        statMonthTotalHM.textContent = formatMinutesHM(monthMins);
+        statMonthTotalDec.textContent = `${formatMinutesDecimal(monthMins)} ore`;
+        statWorkedDays.textContent = String(new Set(monthList.map(e => e.date)).size);
+        statEarnLabel.textContent = `Câștig ${MONTHS[selectedMonth]}`;
+        statMonthEarn.textContent = formatCurrency(monthMdl);
+        statMonthEarnAlt.textContent = formatSecondaryCurrency(monthMdl);
+        statYearLabel.textContent = `Total an ${selectedYear}`;
+        statYearTotalHM.textContent = formatMinutesHM(yearMins);
+        statYearEarn.textContent = `${formatCurrency(yearMdl)} / an`;
+      }
+
+      function renderYearlyOverview() {
+        overviewHeading.textContent = `Situația anuală ${selectedYear}`;
+        const monthlyTotals = MONTHS.map((_, idx) => sumMinutes(getMonthEntries(selectedYear, idx)));
+        const maxMins = Math.max(60, ...monthlyTotals);
+        yearlyOverviewGrid.innerHTML = '';
+        MONTHS.forEach((name, idx) => {
+          const mins = monthlyTotals[idx];
+          const mdl = calculateMdl(mins);
+          const isCurrent = idx === selectedMonth;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `text-left p-3 rounded-xl border transition ${isCurrent ? 'border-accent bg-blue-50/70' : 'border-slate-200 bg-slate-50/60 hover:bg-slate-100/80'}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-navy">${name}</span>
+              <span class="text-[11px] font-bold tabular-nums text-accent">${formatMinutesHM(mins)}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-700 tabular-nums mb-1.5">${formatCurrency(mdl)} <span class="text-slate-400 font-normal">(${formatSecondaryCurrency(mdl)})</span></div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-accent" style="width:${Math.min(100, (mins / maxMins) * 100).toFixed(1)}%"></div>
+            </div>`;
+          card.onclick = () => { selectedMonth = idx; entryDate.value = getDefaultDateForSelection(); renderAll(); };
+          yearlyOverviewGrid.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function renderEntries() {
+        const list = getMonthEntries(selectedYear, selectedMonth);
+        tableHeading.textContent = `Zile înregistrate — ${MONTHS[selectedMonth]} ${selectedYear}`;
+        tableSubCount.textContent = list.length === 1 ? '1 înregistrare' : `${list.length} înregistrări`;
+        entriesTableBody.innerHTML = '';
+        entriesMobileCards.innerHTML = '';
+        emptyState.classList.toggle('hidden', list.length > 0);
+
+        list.forEach(item => {
+          const calc = calculateNetMinutes(item.start, item.end, item.breakMin);
+          const mdl = calculateMdl(calc.minutes);
+          const wd = getWeekdayRo(item.date);
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/90 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-semibold text-navy whitespace-nowrap tabular-nums">${formatDateRo(item.date)} <span class="text-xs text-slate-400">(${wd})</span></td>
+            <td class="py-3 px-3 text-slate-700 whitespace-nowrap tabular-nums">${item.start} — ${item.end}</td>
+            <td class="py-3 px-3 text-slate-600 whitespace-nowrap tabular-nums">${item.breakMin} min</td>
+            <td class="py-3 px-3 whitespace-nowrap"><div class="font-bold text-royal tabular-nums">${formatMinutesHM(calc.minutes)}</div><div class="text-[11px] text-slate-500">${formatMinutesDecimal(calc.minutes)} ore</div></td>
+            <td class="py-3 px-3 whitespace-nowrap tabular-nums"><div class="font-bold text-emerald-700">${formatCurrency(mdl)}</div><div class="text-[11px] text-slate-500">${formatSecondaryCurrency(mdl)}</div></td>
+            <td class="py-3 px-3 text-slate-600 max-w-[180px] truncate">${item.note ? escapeHtml(item.note) : '—'}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <button type="button" data-action="edit" data-id="${item.id}" class="px-2 py-1 rounded-lg text-xs font-semibold text-accent hover:bg-blue-50">Editează</button>
+              <button type="button" data-action="delete" data-id="${item.id}" class="px-2 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50">Șterge</button>
+            </td>`;
+          entriesTableBody.appendChild(tr);
+
+          const card = document.createElement('div');
+          card.className = 'py-3.5 flex flex-col gap-2';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-navy">${formatDateRo(item.date)} <span class="text-xs text-slate-400">${wd}</span></div>
+                <div class="text-xs text-slate-600 mt-1">${item.start} — ${item.end} • Pauză: ${item.breakMin} min</div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-extrabold text-royal tabular-nums">${formatMinutesHM(calc.minutes)}</div>
+                <div class="text-xs font-extrabold text-emerald-700 tabular-nums">${formatCurrency(mdl)}</div>
+                <div class="text-[10px] text-slate-500 tabular-nums">${formatSecondaryCurrency(mdl)}</div>
+              </div>
+            </div>
+            ${item.note ? `<div class="text-xs text-slate-600 italic bg-slate-50 rounded-lg px-2.5 py-1.5">${escapeHtml(item.note)}</div>` : ''}
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" data-action="edit" data-id="${item.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">Editează</button>
+              <button type="button" data-action="delete" data-id="${item.id}" class="px-2.5 py-1.5 rounded-lg border border-rose-100 text-xs font-semibold text-rose-600">Șterge</button>
+            </div>`;
+          entriesMobileCards.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        currentYearLabel.textContent = String(selectedYear);
+        renderMonthsTabs();
+        renderSummaryCards();
+        renderYearlyOverview();
+        renderEntries();
+      }
+
+      function resetFormMode() {
+        editingEntryId.value = '';
+        formTitle.textContent = 'Adaugă ziua de lucru';
+        submitBtnText.textContent = 'Adaugă ziua';
+        cancelEditBtn.classList.add('hidden');
+        formError.classList.add('hidden');
+        entryNote.value = '';
+        entryDate.value = getDefaultDateForSelection();
+        updateLivePreview();
+      }
+      cancelEditBtn.onclick = resetFormMode;
+
+      entryForm.onsubmit = (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+        const dateVal = entryDate.value;
+        const startVal = entryStart.value;
+        const endVal = entryEnd.value;
+        const breakVal = Math.max(0, parseInt(entryBreak.value, 10) || 0);
+        const noteVal = entryNote.value.trim();
+        const calc = calculateNetMinutes(startVal, endVal, breakVal);
+
+        if (!dateVal || !calc.valid) {
+          formError.textContent = 'Verifică data și durata pauzei.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        if (editingEntryId.value) {
+          const idx = entries.findIndex(x => x.id === editingEntryId.value);
+          if (idx !== -1) entries[idx] = { id: editingEntryId.value, date: dateVal, start: startVal, breakMin: breakVal, end: endVal, note: noteVal };
+          showToast('Modificările au fost salvate.');
+        } else {
+          entries.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2,7)}`, date: dateVal, start: startVal, breakMin: breakVal, end: endVal, note: noteVal });
+          showToast('Ziua de lucru a fost adăugată.');
+        }
+
+        const [yStr, mStr] = dateVal.split('-');
+        selectedYear = Number(yStr);
+        selectedMonth = Number(mStr) - 1;
+        safeSet(STORAGE_KEY, JSON.stringify(entries));
+        resetFormMode();
+        renderAll();
+      };
+
+      function handleAction(btn) {
+        if (!btn) return;
+        const item = entries.find(x => x.id === btn.dataset.id);
+        if (!item) return;
+        if (btn.dataset.action === 'edit') {
+          editingEntryId.value = item.id;
+          entryDate.value = item.date;
+          entryStart.value = item.start;
+          entryBreak.value = item.breakMin;
+          entryEnd.value = item.end;
+          entryNote.value = item.note || '';
+          formTitle.textContent = 'Editează ziua de lucru';
+          submitBtnText.textContent = 'Salvează modificarea';
+          cancelEditBtn.classList.remove('hidden');
+          updateLivePreview();
+          $('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (btn.dataset.action === 'delete') {
+          openConfirm('Șterge ziua', `Sigur vrei să ștergi ziua din ${formatDateRo(item.date)}?`, () => {
+            entries = entries.filter(x => x.id !== item.id);
+            if (editingEntryId.value === item.id) resetFormMode();
+            safeSet(STORAGE_KEY, JSON.stringify(entries));
+            renderAll();
+            showToast('Înregistrarea a fost ștearsă.');
+          });
+        }
+      }
+      entriesTableBody.onclick = (e) => handleAction(e.target.closest('button[data-action]'));
+      entriesMobileCards.onclick = (e) => handleAction(e.target.closest('button[data-action]'));
+
+      prevYearBtn.onclick = () => { selectedYear -= 1; if (!editingEntryId.value) entryDate.value = getDefaultDateForSelection(); renderAll(); };
+      nextYearBtn.onclick = () => { selectedYear += 1; if (!editingEntryId.value) entryDate.value = getDefaultDateForSelection(); renderAll(); };
+      toggleOverviewBtn.onclick = () => yearlyOverviewSection.classList.toggle('hidden');
+
+      clearMonthBtn.onclick = () => {
+        const list = getMonthEntries(selectedYear, selectedMonth);
+        if (!list.length) return showToast('Luna este deja goală.');
+        openConfirm('Golește luna', `Ștergi toate cele ${list.length} înregistrări din ${MONTHS[selectedMonth]} ${selectedYear}?`, () => {
+          const prefix = `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}-`;
+          entries = entries.filter(e => !e.date.startsWith(prefix));
+          resetFormMode();
+          safeSet(STORAGE_KEY, JSON.stringify(entries));
+          renderAll();
+          showToast('Luna a fost golită.');
+        });
+      };
+
+      function exportToCsv(list, filename) {
+        if (!list.length) return showToast('Nu există date.');
+        const header = ['Data','Ora inceput','Pauza (min)','Ora sfarsit','Ore lucrate (hh:mm)','Ore lucrate (zecimal)','Suma (MDL)','Suma (EUR)','Curs EUR/MDL','Notita'];
+        const rows = list.map(item => {
+          const calc = calculateNetMinutes(item.start, item.end, item.breakMin);
+          return [formatDateRo(item.date), item.start, item.breakMin, item.end, formatMinutesHM(calc.minutes), formatMinutesDecimal(calc.minutes), calculateMdl(calc.minutes).toFixed(2), calculateEur(calc.minutes).toFixed(2), eurToMdl.toFixed(3), `"${(item.note||'').replace(/"/g,'""')}"`].join(',');
+        });
+        const totalMins = sumMinutes(list);
+        rows.push(['TOTAL','','','',formatMinutesHM(totalMins),formatMinutesDecimal(totalMins),calculateMdl(totalMins).toFixed(2),calculateEur(totalMins).toFixed(2),eurToMdl.toFixed(3),''].join(','));
+        const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+        showToast('CSV descărcat.');
+      }
+      exportMonthCsvBtn.onclick = () => exportToCsv(getMonthEntries(selectedYear, selectedMonth), `pontaj_${MONTHS_SHORT[selectedMonth]}_${selectedYear}.csv`);
+      exportYearCsvBtn.onclick = () => exportToCsv(getYearEntries(selectedYear), `pontaj_an_${selectedYear}.csv`);
+
+      syncRateUI();
+      entryDate.value = getDefaultDateForSelection();
+      updateLivePreview();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
